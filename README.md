@@ -1,6 +1,4 @@
-# RISCV_VHDL
-**Development of simple RV32I instruction set processor core**
-Code will be written in VHDL.
-RV32I - Base Integer Instruction Set, 32-bit registers
+# RISC-V in VHDL
 
-
+Based on the [RV32I core used in the lab exercises](https://github.com/DjordjeMiseljic/RISCV_VHDL/tree/9dea2a63b9).
+Run the project script in Vivado to create a simulation project.
