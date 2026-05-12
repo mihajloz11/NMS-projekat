@@ -2,13 +2,14 @@
 # Pokretanje iz Vivado GUI:
 #   Tools -> Run Tcl Script... -> izabrati ovaj RISCV.tcl
 #
-# Skripta sama nalazi folder u kojem se nalazi, napravi Vivado projekat
-# u rv32i/vivado_projekat i doda sve VHDL fajlove. Ne koristi lokalne
-# apsolutne putanje.
+# Skripta se nalazi u scripts folderu, sama nadje korijen projekta,
+# napravi Vivado projekat u rv32i/vivado_projekat i doda sve VHDL fajlove.
+# Ne koristi lokalne Windows putanje.
 
 set script_dir [file normalize [file dirname [info script]]]
+set project_root [file normalize [file join $script_dir ".."]]
 set project_name "vivado_projekat"
-set project_dir [file normalize [file join $script_dir "rv32i" "vivado_projekat"]]
+set project_dir [file normalize [file join $project_root "rv32i" "vivado_projekat"]]
 set project_file [file join $project_dir "$project_name.xpr"]
 
 proc add_existing_files {fileset_name file_list} {
@@ -30,27 +31,27 @@ set_property target_language VHDL [current_project]
 set_property default_lib xil_defaultlib [current_project]
 
 set src_files [list \
-    [file join $script_dir rv32i paketi txt_util.vhd] \
-    [file join $script_dir rv32i paketi alu_ops_pkg.vhd] \
-    [file join $script_dir rv32i podaci ALU_simple.vhd] \
-    [file join $script_dir rv32i podaci register_bank.vhd] \
-    [file join $script_dir rv32i podaci immediate.vhd] \
-    [file join $script_dir rv32i podaci podaci.vhd] \
-    [file join $script_dir rv32i kontrola ctrl_decoder.vhd] \
-    [file join $script_dir rv32i kontrola alu_decoder.vhd] \
-    [file join $script_dir rv32i kontrola kontrola.vhd] \
-    [file join $script_dir rv32i TOP_RISCV.vhd] \
+    [file join $project_root rv32i paketi txt_util.vhd] \
+    [file join $project_root rv32i paketi alu_ops_pkg.vhd] \
+    [file join $project_root rv32i podaci ALU_simple.vhd] \
+    [file join $project_root rv32i podaci register_bank.vhd] \
+    [file join $project_root rv32i podaci immediate.vhd] \
+    [file join $project_root rv32i podaci podaci.vhd] \
+    [file join $project_root rv32i kontrola ctrl_decoder.vhd] \
+    [file join $project_root rv32i kontrola alu_decoder.vhd] \
+    [file join $project_root rv32i kontrola kontrola.vhd] \
+    [file join $project_root rv32i TOP_RISCV.vhd] \
 ]
 
 set sim_files [list \
-    [file join $script_dir rv32i testovi BRAM_byte_addressable.vhd] \
-    [file join $script_dir rv32i testovi ALU_zbb_tb.vhd] \
-    [file join $script_dir rv32i testovi TOP_testovi.vhd] \
-    [file join $script_dir rv32i testovi assembly_code.txt] \
-    [file join $script_dir rv32i testovi assembly_code_active.txt] \
-    [file join $script_dir rv32i testovi test_programi rv32i_regression.txt] \
-    [file join $script_dir rv32i testovi test_programi zbb_demo.txt] \
-    [file join $script_dir rv32i testovi test_programi extended_demo.txt] \
+    [file join $project_root rv32i testovi BRAM_byte_addressable.vhd] \
+    [file join $project_root rv32i testovi ALU_zbb_tb.vhd] \
+    [file join $project_root rv32i testovi TOP_testovi.vhd] \
+    [file join $project_root rv32i testovi assembly_code.txt] \
+    [file join $project_root rv32i testovi assembly_code_active.txt] \
+    [file join $project_root rv32i testovi test_programi rv32i_regression.txt] \
+    [file join $project_root rv32i testovi test_programi zbb_demo.txt] \
+    [file join $project_root rv32i testovi test_programi extended_demo.txt] \
 ]
 
 add_existing_files sources_1 $src_files
